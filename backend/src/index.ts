@@ -46,9 +46,11 @@ async function notify(uid: number, text: string) {
 }
 
 bot.command("start", async (ctx) => {
-  await ctx.reply("Xush kelibsiz! Hisobingiz Telegram orqali avtomatik ochiladi 👇", {
-    reply_markup: new InlineKeyboard().webApp("Ochish", WEBAPP_URL),
+  await ctx.reply("Salom GRAMREEL botiga xush kelibsiz 🎉\nPastdagi tugmani bosing va sinab ko‘ring 🚀", {
+    reply_markup: new InlineKeyboard().webApp("🚀 Ochish", WEBAPP_URL),
   });
+  // ...pastdagi telefon raqam qismi o'zgarmaydi
+});
   const row = (await q("SELECT phone FROM users WHERE id=$1", [ctx.from!.id])).rows[0];
   if (!row?.phone) {
     await ctx.reply("Xohlasangiz, telefon raqamingizni ulashing (ixtiyoriy, boshqalarga ko‘rinmaydi):", {
